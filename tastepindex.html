@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع التشطيب الاحترافي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Tajawal',sans-serif;background:#07111F;color:#fff;overflow-x:hidden;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+:root{
+  --g:#C9A84C;
+  --gl:#F0D080;
+  --n:#07111F;
+  --n2:#0D1E30;
+  --n3:#122540;
+  --gr:#8A9BB0;
+  --ac:#00C6FF;
+  --green:#1DB954;
+  --red:#E74C3C;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:62px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 1rem;
+  background:rgba(7,17,31,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.18);
+}
+.logo{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.logo-box{
+  width:34px;height:34px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--g),#7A5A1A);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;color:var(--n);
+}
+.logo-name{
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:0.95rem;
+  color:var(--gl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.nav-desktop{display:none}
+@media(min-width:900px){
+  nav{padding:0 2rem}
+  .nav-desktop{display:flex;gap:1.6rem;list-style:none}
+  .nav-desktop a{color:var(--gr);font-size:0.88rem;font-weight:500;transition:color .2s}
+  .nav-desktop a:hover{color:var(--g)}
+  .hbg{display:none}
+}
+.hbg{
+  display:flex;flex-direction:column;gap:5px;padding:6px;cursor:pointer;
+  background:none;border:none;
+}
+.hbg span{width:24px;height:2px;background:var(--g);border-radius:2px;transition:all .3s;display:block}
+.hbg.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+.mob-menu{
+  display:none;position:fixed;top:62px;left:0;right:0;z-index:998;
+  background:rgba(7,17,31,0.98);padding:1.2rem 1.2rem 1.5rem;
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  flex-direction:column;gap:0;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{
+  color:#fff;font-size:1rem;font-weight:600;padding:0.75rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.mob-menu a:last-child{border-bottom:none}
+
+/* ===== LAYOUT HELPERS ===== */
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 1rem}
+section{padding:4rem 0}
+@media(min-width:768px){section{padding:5.5rem 0}}
+
+.tag{
+  display:inline-block;
+  background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);
+  color:var(--g);font-size:0.75rem;font-weight:700;
+  padding:4px 14px;border-radius:50px;margin-bottom:0.8rem;
+  letter-spacing:.5px;
+}
+.sh{font-family:'Cairo',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);font-weight:900;line-height:1.25;margin-bottom:.6rem}
+.sp{color:var(--gr);font-size:0.95rem;line-height:1.7;max-width:600px}
+.divider{width:50px;height:3px;background:linear-gradient(90deg,var(--g),transparent);border-radius:2px;margin:.8rem 0 1.4rem}
+.center-text{text-align:center}.center-text .sp{margin:0 auto}.center-text .divider{margin-left:auto;margin-right:auto}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:80px 1rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%,rgba(201,168,76,0.13) 0%,transparent 70%),
+    linear-gradient(180deg,#07111F 0%,#0A1828 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);
+  background-size:55px 55px;
+  animation:gridmove 25s linear infinite;
+}
+@keyframes gridmove{to{transform:translateY(55px)}}
+.hero-inner{position:relative;z-index:1;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);
+  color:var(--g);font-size:0.8rem;font-weight:700;
+  padding:5px 16px;border-radius:50px;margin-bottom:1.5rem;
+}
+.hero-h1{
+  font-family:'Cairo',sans-serif;
+  font-size:clamp(2rem,7vw,4rem);
+  font-weight:900;line-height:1.2;margin-bottom:1rem;
+}
+.hero-h1 .gold{color:var(--g)}
+.hero-h1 .glow{color:var(--gl);text-shadow:0 0 30px rgba(201,168,76,0.4)}
+.hero-p{
+  color:var(--gr);font-size:clamp(0.92rem,2.5vw,1.1rem);
+  line-height:1.75;max-width:580px;margin:0 auto 2rem;
+}
+.hero-btns{display:flex;flex-direction:column;gap:.8rem;align-items:center;margin-bottom:2.5rem}
+@media(min-width:480px){.hero-btns{flex-direction:row;justify-content:center}}
+.btn-gold{
+  background:linear-gradient(135deg,var(--g),#8A6420);
+  color:var(--n);font-weight:800;font-size:.95rem;
+  padding:13px 28px;border-radius:12px;border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(201,168,76,0.3);transition:all .3s;
+  font-family:'Tajawal',sans-serif;white-space:nowrap;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,168,76,0.45)}
+.btn-out{
+  background:rgba(255,255,255,0.06);color:#fff;font-weight:700;font-size:.95rem;
+  padding:13px 28px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);
+  cursor:pointer;transition:all .3s;font-family:'Tajawal',sans-serif;white-space:nowrap;
+}
+.btn-out:hover{background:rgba(255,255,255,0.12);transform:translateY(-2px)}
+.btn-blue{
+  background:linear-gradient(135deg,var(--ac),#006699);
+  color:#fff;font-weight:800;font-size:.95rem;
+  padding:13px 28px;border-radius:12px;border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,198,255,0.25);transition:all .3s;
+  font-family:'Tajawal',sans-serif;white-space:nowrap;
+}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,198,255,0.4)}
+
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:.6rem;max-width:480px;margin:0 auto;
+}
+.hstat{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);
+  border-radius:14px;padding:.9rem .5rem;text-align:center;
+}
+.hstat-n{font-family:'Cairo',sans-serif;font-size:1.5rem;font-weight:900;color:var(--g);line-height:1}
+.hstat-l{font-size:0.68rem;color:var(--gr);margin-top:3px}
+
+/* ===== SERVICES ===== */
+.services{background:var(--n2)}
+.grid-2{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:500px){.grid-2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid-2{grid-template-columns:repeat(4,1fr)}}
+.svc{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.1);
+  border-radius:16px;padding:1.5rem 1.2rem;transition:all .35s;position:relative;overflow:hidden;
+}
+.svc::before{
+  content:'';position:absolute;top:0;right:0;width:3px;height:0;
+  background:linear-gradient(180deg,var(--g),transparent);
+  border-radius:0 16px 0 0;transition:height .4s;
+}
+.svc:hover{background:rgba(201,168,76,0.06);border-color:rgba(201,168,76,0.3);transform:translateY(-4px)}
+.svc:hover::before{height:100%}
+.svc-ic{font-size:2rem;margin-bottom:.8rem}
+.svc h3{font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;color:var(--gl);margin-bottom:.4rem}
+.svc p{font-size:.85rem;color:var(--gr);line-height:1.6}
+
+/* ===== APP ===== */
+.app-sec{background:var(--n);position:relative;overflow:hidden}
+.app-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center}
+@media(min-width:768px){.app-grid{grid-template-columns:1fr 1fr;gap:3.5rem}}
+
+/* phone mockup */
+.phone-wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{
+  width:220px;height:440px;flex-shrink:0;
+  background:linear-gradient(160deg,#1A3050,#0A1828);
+  border-radius:36px;border:2px solid rgba(201,168,76,0.28);
+  position:relative;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,0.5),0 0 40px rgba(0,198,255,0.07);
+  animation:pfloat 4s ease-in-out infinite;
+}
+@keyframes pfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(min-width:768px){.phone{width:250px;height:500px}}
+.p-notch{width:90px;height:20px;background:var(--n);border-radius:0 0 14px 14px;margin:0 auto;position:relative;z-index:2}
+.p-screen{padding:0 10px 10px;height:calc(100% - 20px);display:flex;flex-direction:column;gap:7px}
+.p-topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 0 2px}
+.p-appname{font-size:.7rem;font-weight:700;color:var(--g);font-family:'Cairo',sans-serif}
+.p-av{width:24px;height:24px;background:linear-gradient(135deg,var(--g),#8A6420);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--n)}
+.p-card{
+  background:linear-gradient(135deg,rgba(201,168,76,0.13),rgba(0,198,255,0.07));
+  border:1px solid rgba(201,168,76,0.22);border-radius:14px;padding:10px;text-align:center;
+}
+.p-pname{font-size:.68rem;font-weight:700;color:var(--gl)}
+.p-plbl{font-size:.6rem;color:var(--gr);margin:2px 0 7px}
+.p-bar{height:5px;background:rgba(255,255,255,0.1);border-radius:5px;overflow:hidden}
+.p-fill{height:100%;width:68%;background:linear-gradient(90deg,var(--g),var(--gl));border-radius:5px}
+.p-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1}
+.p-mod{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.p-mod-ic{font-size:1.1rem}
+.p-mod-l{font-size:.55rem;color:var(--gr);font-weight:600;text-align:center}
+.p-vr{
+  background:linear-gradient(135deg,rgba(0,198,255,0.12),rgba(0,80,160,0.08));
+  border:1px solid rgba(0,198,255,0.25);border-radius:12px;
+  padding:9px;display:flex;align-items:center;gap:7px;margin-top:auto;
+}
+.p-vr-ic{font-size:1.4rem;flex-shrink:0}
+.p-vr-t{font-size:.65rem;font-weight:700;color:var(--ac)}
+.p-vr-s{font-size:.58rem;color:var(--gr)}
+
+.app-feats{display:flex;flex-direction:column;gap:.9rem}
+.af{
+  display:flex;gap:.9rem;align-items:flex-start;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:1.1rem;transition:all .3s;
+}
+.af:hover{background:rgba(201,168,76,0.06);border-color:rgba(201,168,76,0.2)}
+.af-ic{
+  width:42px;height:42px;flex-shrink:0;
+  background:rgba(201,168,76,0.12);border-radius:11px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+}
+.af-t{font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:2px}
+.af-d{font-size:.84rem;color:var(--gr);line-height:1.55}
+.vr-box{
+  background:linear-gradient(135deg,rgba(0,198,255,0.1),rgba(0,60,140,0.1));
+  border:1px solid rgba(0,198,255,0.22);border-radius:14px;
+  padding:1.2rem;display:flex;gap:.9rem;align-items:flex-start;margin-top:1rem;
+}
+.vr-ic{font-size:2.4rem;flex-shrink:0}
+.vr-t{font-family:'Cairo',sans-serif;font-size:1rem;font-weight:800;color:var(--ac)}
+.vr-d{font-size:.85rem;color:var(--gr);line-height:1.6;margin-top:3px}
+
+/* ===== COMPETITORS ===== */
+.comp-sec{background:var(--n2)}
+.comp-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:600px){.comp-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.comp-grid{grid-template-columns:repeat(3,1fr)}}
+.comp{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px;padding:1.2rem;transition:all .3s;
+}
+.comp:hover{border-color:rgba(201,168,76,0.2);transform:translateY(-3px)}
+.comp-name{font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;color:#fff;
+  display:flex;align-items:center;gap:8px;margin-bottom:.9rem}
+.cnum{
+  width:26px;height:26px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--g),#8A6420);
+  border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:800;color:var(--n);
+}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.pros,.cons{border-radius:9px;padding:.7rem}
+.pros{background:rgba(29,185,84,0.08);border:1px solid rgba(29,185,84,0.18)}
+.cons{background:rgba(231,76,60,0.08);border:1px solid rgba(231,76,60,0.18)}
+.pct{font-size:.68rem;font-weight:700;letter-spacing:.5px;margin-bottom:.4rem}
+.pros .pct{color:var(--green)}.cons .pct{color:var(--red)}
+.pros li,.cons li{
+  font-size:.78rem;color:var(--gr);line-height:1.45;margin-bottom:2px;
+  list-style:none;display:flex;gap:4px;
+}
+.pros li::before{content:'✓';color:var(--green);flex-shrink:0}
+.cons li::before{content:'✗';color:var(--red);flex-shrink:0}
+
+/* ===== HOW WE WIN ===== */
+.win-sec{background:var(--n)}
+.win-list{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.win-item{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:1.1rem 1.2rem;
+  display:grid;grid-template-columns:1fr;gap:.5rem;
+}
+@media(min-width:600px){.win-item{grid-template-columns:1fr 1fr 1fr;gap:.8rem;align-items:center}}
+.win-item:hover{background:rgba(201,168,76,0.04);border-color:rgba(201,168,76,0.18)}
+.win-ch{font-size:.88rem;font-weight:700;color:#E8A0A0}
+.win-pr{font-size:.83rem;color:var(--gr)}
+.win-sl{font-size:.88rem;font-weight:600;color:#A0E8C0}
+.win-label{
+  font-size:.65rem;font-weight:700;color:var(--g);letter-spacing:.5px;
+  text-transform:uppercase;margin-bottom:2px;
+}
+
+/* ===== EDGE ===== */
+.edge-sec{background:var(--n2)}
+.edge-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:500px){.edge-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.edge-grid{grid-template-columns:repeat(3,1fr)}}
+.edge{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;padding:1.6rem 1.4rem;transition:all .35s;
+}
+.edge:hover{border-color:rgba(201,168,76,0.28);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.2)}
+.edge-n{font-family:'Cairo',sans-serif;font-size:2.5rem;font-weight:900;color:rgba(201,168,76,0.12);line-height:1;margin-bottom:.3rem}
+.edge-t{font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;color:var(--gl);margin-bottom:.4rem}
+.edge-d{font-size:.85rem;color:var(--gr);line-height:1.65}
+
+/* ===== MARKET ===== */
+.market-sec{background:var(--n)}
+.mst-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2rem}
+@media(min-width:500px){.mst-grid{grid-template-columns:repeat(3,1fr)}}
+.mst{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.12);
+  border-radius:18px;padding:1.8rem 1.2rem;text-align:center;transition:all .3s;
+}
+.mst:hover{background:rgba(201,168,76,0.06);border-color:rgba(201,168,76,0.3);transform:translateY(-4px)}
+.mst-v{font-family:'Cairo',sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;color:var(--g);line-height:1}
+.mst-l{font-size:.85rem;color:var(--gr);margin-top:.5rem;line-height:1.5}
+
+/* ===== INVESTMENT ===== */
+.inv-sec{background:var(--n2)}
+.inv-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:700px){.inv-grid{grid-template-columns:1fr 1fr}}
+.inv-card{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px;padding:1.5rem;
+}
+.inv-ct{font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;color:var(--g);margin-bottom:1.2rem;display:flex;align-items:center;gap:7px}
+.inv-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.inv-row:last-child{border-bottom:none}
+.inv-lbl{font-size:.88rem;color:var(--gr)}
+.inv-val{font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;color:var(--gl)}
+
+/* ===== CTA ===== */
+.cta-sec{
+  background:linear-gradient(135deg,#0A1828,#122540);
+  text-align:center;padding:4.5rem 1rem;position:relative;overflow:hidden;
+}
+.cta-sec::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(500px,90vw);height:min(500px,90vw);
+  background:radial-gradient(circle,rgba(201,168,76,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-sec h2{font-family:'Cairo',sans-serif;font-size:clamp(1.6rem,5vw,2.5rem);font-weight:900;color:var(--gl);margin-bottom:.8rem;position:relative;z-index:1}
+.cta-sec p{font-size:.95rem;color:var(--gr);max-width:480px;margin:0 auto 2rem;line-height:1.7;position:relative;z-index:1}
+.cta-btns{display:flex;flex-direction:column;gap:.8rem;align-items:center;position:relative;z-index:1}
+@media(min-width:480px){.cta-btns{flex-direction:row;justify-content:center}}
+.cta-name{margin-top:2.5rem;position:relative;z-index:1}
+.cta-name-t{font-family:'Cairo',sans-serif;font-size:1.5rem;font-weight:900;color:var(--g)}
+.cta-name-s{font-size:.88rem;color:var(--gr);margin-top:3px}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#050D17;padding:2rem 1rem;
+  border-top:1px solid rgba(201,168,76,0.1);
+}
+.foot-in{
+  max-width:1160px;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;
+}
+@media(min-width:700px){
+  .foot-in{flex-direction:row;justify-content:space-between;text-align:right}
+}
+.foot-brand{font-family:'Cairo',sans-serif;font-weight:700;color:var(--g);font-size:1rem}
+.foot-tag{font-size:.8rem;color:var(--gr);margin-top:3px}
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.foot-links a{color:var(--gr);font-size:.85rem;transition:color .2s}
+.foot-links a:hover{color:var(--g)}
+.foot-copy{font-size:.78rem;color:var(--gr)}
+
+/* ===== SECTION BG ALT ===== */
+.bg-n{background:var(--n)}
+.bg-n2{background:var(--n2)}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.18s}.d3{transition-delay:.26s}.d4{transition-delay:.34s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-box">ت</div>
+    <div class="logo-name">التشطيب الاحترافي</div>
+  </div>
+  <ul class="nav-desktop">
+    <li><a href="#svc">خدماتنا</a></li>
+    <li><a href="#app">التطبيق</a></li>
+    <li><a href="#edge">ميزتنا</a></li>
+    <li><a href="#market">السوق</a></li>
+    <li><a href="#inv">الاستثمار</a></li>
+    <li><a href="#cta">تواصل</a></li>
+  </ul>
+  <button class="hbg" id="hbg" onclick="toggleNav()" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" id="mmenu">
+  <a href="#svc"   onclick="closeNav()">خدماتنا</a>
+  <a href="#app"   onclick="closeNav()">التطبيق الذكي</a>
+  <a href="#comp"  onclick="closeNav()">المنافسون</a>
+  <a href="#win"   onclick="closeNav()">كيف نتميز</a>
+  <a href="#edge"  onclick="closeNav()">ميزتنا</a>
+  <a href="#market"onclick="closeNav()">السوق</a>
+  <a href="#inv"   onclick="closeNav()">الاستثمار</a>
+  <a href="#cta"   onclick="closeNav()">تواصل معنا</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-badge">★ مشروع استثماري 2026</div>
+    <h1 class="hero-h1">
+      <span class="glow">نبتكر حلولاً</span><br>
+      ننفّذ بأعلى <span class="gold">المقاييس</span><br>
+      وبأقل <span class="gold">التكاليف</span>
+    </h1>
+    <p class="hero-p">شركة متخصصة في تشطيب العقارات السكنية والتجارية بالرياض، نقدم حلولاً متكاملة من التصميم حتى التسليم مع تطبيق ذكي يتيح متابعة المشروع لحظة بلحظة</p>
+    <div class="hero-btns">
+      <a href="#svc" class="btn-gold">استكشف خدماتنا</a>
+      <a href="#app" class="btn-out">تطبيقنا الذكي 📱</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">+15</div><div class="hstat-l">سنة خبرة</div></div>
+      <div class="hstat"><div class="hstat-n">360°</div><div class="hstat-l">تشطيب متكامل</div></div>
+      <div class="hstat"><div class="hstat-n">100%</div><div class="hstat-l">ضمان الجودة</div></div>
+      <div class="hstat"><div class="hstat-n">VR</div><div class="hstat-l">تتبع ذكي</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="svc" class="bg-n2">
+  <div class="wrap">
+    <div class="rv">
+      <div class="tag">ما نقدمه</div>
+      <h2 class="sh">خدماتنا الشاملة</h2>
+      <div class="divider"></div>
+      <p class="sp">من الهيكل الخام إلى المشروع المسلّم، نتولى كل شيء بجودة مضمونة</p>
+    </div>
+    <div class="grid-2" style="margin-top:2rem">
+      <div class="svc rv d1"><div class="svc-ic">🏗️</div><h3>لياسة ودهان وتعجين</h3><p>لياسة جدران، معجون، دهانات داخلية وخارجية بمقاييس عالمية</p></div>
+      <div class="svc rv d2"><div class="svc-ic">🪨</div><h3>أرضيات وأسطح</h3><p>سيراميك، بورسلين، رخام طبيعي وصناعي بجميع المواصفات</p></div>
+      <div class="svc rv d3"><div class="svc-ic">🚪</div><h3>أبواب ونوافذ</h3><p>تصنيع وتركيب أبواب خشبية، ألومنيوم، PVC بتصاميم عصرية</p></div>
+      <div class="svc rv d4"><div class="svc-ic">🛁</div><h3>حمامات ومطابخ</h3><p>تصميم وتنفيذ حمامات فاخرة ومطابخ وظيفية بأحدث الطرز</p></div>
+      <div class="svc rv d1"><div class="svc-ic">🔧</div><h3>سباكة وصحي</h3><p>تمديدات صحية كاملة، تركيبات مياه، صيانة شبكات الصرف</p></div>
+      <div class="svc rv d2"><div class="svc-ic">🌿</div><h3>تنسيق حدائق</h3><p>تصميم وتنفيذ الحدائق، نوافير، إضاءة خارجية وأنظمة ري</p></div>
+      <div class="svc rv d3"><div class="svc-ic">✨</div><h3>ديكورات وتصميم</h3><p>تصميم 3D، جبس بورد، ورق جدران، إضاءة ديكورية LED</p></div>
+      <div class="svc rv d4"><div class="svc-ic">🏊</div><h3>مسابح وملاحق</h3><p>تصميم وبناء مسابح، جلسات خارجية، مظلات وملاحق</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" class="bg-n">
+  <div class="wrap">
+    <div class="app-grid">
+      <div class="phone-wrap rv">
+        <div class="phone">
+          <div class="p-notch"></div>
+          <div class="p-screen">
+            <div class="p-topbar">
+              <div class="p-appname">🏠 تشطيبي</div>
+              <div class="p-av">أ</div>
+            </div>
+            <div class="p-card">
+              <div class="p-pname">مشروع الفيلا - الرياض</div>
+              <div class="p-plbl">نسبة الإنجاز: 68%</div>
+              <div class="p-bar"><div class="p-fill"></div></div>
+            </div>
+            <div class="p-mods">
+              <div class="p-mod"><div class="p-mod-ic">📸</div><div class="p-mod-l">صور يومية</div></div>
+              <div class="p-mod"><div class="p-mod-ic">📋</div><div class="p-mod-l">تقارير</div></div>
+              <div class="p-mod"><div class="p-mod-ic">💬</div><div class="p-mod-l">تواصل</div></div>
+              <div class="p-mod"><div class="p-mod-ic">🗓️</div><div class="p-mod-l">الجدول</div></div>
+              <div class="p-mod"><div class="p-mod-ic">✅</div><div class="p-mod-l">المهام</div></div>
+              <div class="p-mod"><div class="p-mod-ic">💰</div><div class="p-mod-l">الميزانية</div></div>
+            </div>
+            <div class="p-vr">
+              <div class="p-vr-ic">🥽</div>
+              <div><div class="p-vr-t">تقنية VR</div><div class="p-vr-s">جوّل في مشروعك الآن</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rv d1">
+        <div class="tag">تطبيق العميل الذكي</div>
+        <h2 class="sh">تابع مشروعك<br><span style="color:var(--g)">بدون حضور للموقع</span></h2>
+        <div class="divider"></div>
+        <p class="sp">تطبيق جوال يُمكّنك من متابعة أعمال التشطيب لحظة بلحظة من أي مكان</p>
+        <div class="app-feats" style="margin-top:1.5rem">
+          <div class="af"><div class="af-ic">📸</div><div><div class="af-t">تقارير بصرية يومية</div><div class="af-d">فريقنا يرفع صوراً وفيديوهات يومية من الموقع</div></div></div>
+          <div class="af"><div class="af-ic">📊</div><div><div class="af-t">لوحة تحكم تفاعلية</div><div class="af-d">تتبع نسبة الإنجاز والجدول الزمني والميزانية</div></div></div>
+          <div class="af"><div class="af-ic">🔔</div><div><div class="af-t">إشعارات فورية</div><div class="af-d">تنبيه عند اكتمال أي مرحلة أو قرار يحتاج موافقتك</div></div></div>
+          <div class="af"><div class="af-ic">💬</div><div><div class="af-t">تواصل مباشر مع المشرف</div><div class="af-d">محادثة مباشرة وإرسال ملاحظاتك فورياً</div></div></div>
+        </div>
+        <div class="vr-box">
+          <div class="vr-ic">🥽</div>
+          <div><div class="vr-t">تقنية الواقع الافتراضي VR</div><div class="vr-d">جوّل داخل مشروعك كاملاً قبل البناء وأثناءه! شاهد كل تفصيل من راحة منزلك وعدّل التصميم قبل التنفيذ</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITORS -->
+<section id="comp" class="bg-n2">
+  <div class="wrap">
+    <div class="rv">
+      <div class="tag">دراسة السوق</div>
+      <h2 class="sh">أبرز المنافسين في الرياض</h2>
+      <div class="divider"></div>
+      <p class="sp">تحليل لأبرز 10 شركات تشطيب في الرياض — إيجابياتهم والفجوات التي نملأها</p>
+    </div>
+    <div class="comp-grid" style="margin-top:2rem">
+      <div class="comp rv d1">
+        <div class="comp-name"><div class="cnum">1</div>رتيل للمقاولات والديكور</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>سمعة قوية</li><li>فرق متخصصة</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>أسعار مرتفعة</li><li>تأخير في التسليم</li></ul></div></div>
+      </div>
+      <div class="comp rv d2">
+        <div class="comp-name"><div class="cnum">2</div>مؤسسة آل مطلق للتشطيب</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>خبرة واسعة</li><li>عملاء مستقرون</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>لا تطبيق رقمي</li><li>خدمة ما بعد بيع ضعيفة</li></ul></div></div>
+      </div>
+      <div class="comp rv d3">
+        <div class="comp-name"><div class="cnum">3</div>منزل الشموخ للتشطيبات</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>جودة مواد عالية</li><li>تصاميم متنوعة</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>تكاليف خفية</li><li>تواصل ضعيف</li></ul></div></div>
+      </div>
+      <div class="comp rv d1">
+        <div class="comp-name"><div class="cnum">4</div>إنماء الرياض للتصاميم</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>تصميم إبداعي</li><li>فريق مهندسين</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>لا ضمان بعد التسليم</li><li>تسعير غير شفاف</li></ul></div></div>
+      </div>
+      <div class="comp rv d2">
+        <div class="comp-name"><div class="cnum">5</div>قصر التعمير للمقاولات</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>مشاريع ضخمة</li><li>حضور واسع</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>يتجاهل المشاريع الصغيرة</li><li>بيروقراطية</li></ul></div></div>
+      </div>
+      <div class="comp rv d3">
+        <div class="comp-name"><div class="cnum">6</div>آي دي ديزاينر للديكور</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>ديكور عصري</li><li>سرعة تنفيذ</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>خدمات غير شاملة</li><li>لا تشطيب كامل</li></ul></div></div>
+      </div>
+      <div class="comp rv d1">
+        <div class="comp-name"><div class="cnum">7</div>جماعة التعمير للديكور</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>أسعار تنافسية</li><li>فريق منتشر</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>جودة متفاوتة</li><li>لا معايير موحّدة</li></ul></div></div>
+      </div>
+      <div class="comp rv d2">
+        <div class="comp-name"><div class="cnum">8</div>مؤسسة الأصالة للتشطيب</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>عمالة ماهرة</li><li>مشاريع متنوعة</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>لا تقنية رقمية</li><li>تواصل محدود</li></ul></div></div>
+      </div>
+      <div class="comp rv d3">
+        <div class="comp-name"><div class="cnum">9</div>شركة الديار للمقاولات</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>خبرة تجارية</li><li>شبكة موردين</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>ضعف التخصص السكني</li><li>لا VR أو 3D</li></ul></div></div>
+      </div>
+      <div class="comp rv d1">
+        <div class="comp-name"><div class="cnum">10</div>الرواد للتشطيبات الفاخرة</div>
+        <div class="pc"><div class="pros"><div class="pct">إيجابيات</div><ul><li>مواد فاخرة</li><li>تشطيب راقي</li></ul></div><div class="cons"><div class="pct">سلبيات</div><ul><li>أسعار مرتفعة جداً</li><li>فئة ضيقة</li></ul></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WIN -->
+<section id="win" class="bg-n">
+  <div class="wrap">
+    <div class="rv center-text">
+      <div class="tag">ميزتنا</div>
+      <h2 class="sh">كيف نتخطى المنافسين؟</h2>
+      <div class="divider"></div>
+      <p class="sp">لكل تحدي في السوق لدينا حل مبتكر يجعلنا الخيار الأفضل</p>
+    </div>
+    <div class="win-list">
+      <div class="win-item rv d1">
+        <div><div class="win-label">التحدي</div><div class="win-ch">💸 أسعار مرتفعة لدى المنافسين</div></div>
+        <div><div class="win-label">المنافسون يعانون</div><div class="win-pr">تكاليف تشغيلية عالية بلا شراكات</div></div>
+        <div><div class="win-label">حلّنا</div><div class="win-sl">شراكات مباشرة مع موردين توفّر 20-30%</div></div>
+      </div>
+      <div class="win-item rv d2">
+        <div><div class="win-label">التحدي</div><div class="win-ch">⏰ تأخير في التسليم</div></div>
+        <div><div class="win-label">المنافسون يعانون</div><div class="win-pr">غياب منهجية إدارة المشاريع</div></div>
+        <div><div class="win-label">حلّنا</div><div class="win-sl">Gantt Chart + غرامات تأخير + فرق موازية</div></div>
+      </div>
+      <div class="win-item rv d3">
+        <div><div class="win-label">التحدي</div><div class="win-ch">🔇 ضعف خدمة ما بعد البيع</div></div>
+        <div><div class="win-label">المنافسون يعانون</div><div class="win-pr">لا ضمان بعد التسليم</div></div>
+        <div><div class="win-label">حلّنا</div><div class="win-sl">ضمان 12 شهراً + فريق طوارئ 24/7</div></div>
+      </div>
+      <div class="win-item rv d1">
+        <div><div class="win-label">التحدي</div><div class="win-ch">👁️ لا رؤية مسبقة للتصميم</div></div>
+        <div><div class="win-label">المنافسون يعانون</div><div class="win-pr">تصاميم ورقية تقليدية</div></div>
+        <div><div class="win-label">حلّنا</div><div class="win-sl">عروض 3D + تقنية VR قبل أي تنفيذ</div></div>
+      </div>
+      <div class="win-item rv d2">
+        <div><div class="win-label">التحدي</div><div class="win-ch">📵 لا متابعة رقمية</div></div>
+        <div><div class="win-label">المنافسون يعانون</div><div class="win-pr">العميل لا يعلم بالتطورات</div></div>
+        <div><div class="win-label">حلّنا</div><div class="win-sl">تطبيق جوال + تقارير يومية بالصور</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDGE -->
+<section id="edge" class="bg-n2">
+  <div class="wrap">
+    <div class="rv">
+      <div class="tag">لماذا نحن؟</div>
+      <h2 class="sh">ما الذي يجعلنا مختلفين؟</h2>
+      <div class="divider"></div>
+      <p class="sp">6 محاور تنافسية تميزنا وتضعنا في موقع الريادة</p>
+    </div>
+    <div class="edge-grid" style="margin-top:2rem">
+      <div class="edge rv d1"><div class="edge-n">01</div><div class="edge-t">جودة بلا تنازل</div><div class="edge-d">مواد موثّقة من موردين معتمدين دولياً مع فحص جودة في كل مرحلة</div></div>
+      <div class="edge rv d2"><div class="edge-n">02</div><div class="edge-t">تسعير شفاف بالكامل</div><div class="edge-d">جداول تفصيلية شاملة بلا مفاجآت — ما تتفق عليه هو ما تدفعه</div></div>
+      <div class="edge rv d3"><div class="edge-n">03</div><div class="edge-t">تصميم 3D + VR مسبق</div><div class="edge-d">ترى مشروعك بالكامل قبل بدء أي عمل مع تعديلات غير محدودة</div></div>
+      <div class="edge rv d1"><div class="edge-n">04</div><div class="edge-t">فرق متخصصة متوازية</div><div class="edge-d">فرق مستقلة للسباكة والكهرباء والديكور تعمل بالتوازي لأقصى سرعة</div></div>
+      <div class="edge rv d2"><div class="edge-n">05</div><div class="edge-t">ضمان 12 شهراً</div><div class="edge-d">ضمان شامل على جميع الأعمال مع فريق صيانة متاح للطوارئ</div></div>
+      <div class="edge rv d3"><div class="edge-n">06</div><div class="edge-t">إدارة رقمية ذكية</div><div class="edge-d">منصة وتطبيق لمتابعة التقدم يومياً مع تحديثات مباشرة لهاتفك</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market" class="bg-n">
+  <div class="wrap">
+    <div class="rv center-text">
+      <div class="tag">فرصة السوق</div>
+      <h2 class="sh">لماذا الآن؟</h2>
+      <div class="divider"></div>
+      <p class="sp">سوق التشطيب السعودي يشهد نمواً غير مسبوق مدفوعاً برؤية 2030</p>
+    </div>
+    <div class="mst-grid">
+      <div class="mst rv d1"><div class="mst-v">1.5T</div><div class="mst-l">ريال استثمارات رؤية 2030 في البنية التحتية والعقارات</div></div>
+      <div class="mst rv d2"><div class="mst-v">700K</div><div class="mst-l">وحدة سكنية جديدة مخططة في الرياض</div></div>
+      <div class="mst rv d3"><div class="mst-v">8.5%</div><div class="mst-l">نمو سنوي لقطاع التشطيب بالمملكة</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section id="inv" class="bg-n2">
+  <div class="wrap">
+    <div class="rv">
+      <div class="tag">العائد الاستثماري</div>
+      <h2 class="sh">النموذج الاستثماري</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="inv-grid" style="margin-top:1.5rem">
+      <div class="inv-card rv d1">
+        <div class="inv-ct">📈 المؤشرات المالية</div>
+        <div class="inv-row"><span class="inv-lbl">عائد الاستثمار المتوقع</span><span class="inv-val">35 – 45%</span></div>
+        <div class="inv-row"><span class="inv-lbl">فترة استرداد رأس المال</span><span class="inv-val">18 – 24 شهر</span></div>
+        <div class="inv-row"><span class="inv-lbl">هامش الربح الصافي</span><span class="inv-val">25 – 30%</span></div>
+        <div class="inv-row"><span class="inv-lbl">نمو السوق السنوي</span><span class="inv-val">8.5%</span></div>
+      </div>
+      <div class="inv-card rv d2">
+        <div class="inv-ct">💼 مصادر الإيرادات</div>
+        <div class="inv-row"><span class="inv-lbl">تشطيب وحدات سكنية</span><span class="inv-val">45%</span></div>
+        <div class="inv-row"><span class="inv-lbl">مشاريع عمائر ومجمعات</span><span class="inv-val">30%</span></div>
+        <div class="inv-row"><span class="inv-lbl">تصميم داخلي وديكور</span><span class="inv-val">15%</span></div>
+        <div class="inv-row"><span class="inv-lbl">صيانة وخدمات ما بعد البيع</span><span class="inv-val">10%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-sec">
+  <h2>جاهز لتحويل مشروعك إلى واقع؟</h2>
+  <p>تواصل معنا للحصول على عرض سعر مجاني وتصميم ثلاثي الأبعاد</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-gold">احصل على عرض مجاني</a>
+    <a href="#app" class="btn-blue">📱 تطبيقنا الذكي</a>
+  </div>
+  <div class="cta-name">
+    <div class="cta-name-t">أبو سعد الأنصاري</div>
+    <div class="cta-name-s">مشروع التشطيب الاحترافي — الرياض</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div>
+      <div class="foot-brand">مشروع التشطيب الاحترافي</div>
+      <div class="foot-tag">نبتكر حلولاً • ننفّذ بأعلى المقاييس • بأقل التكاليف</div>
+    </div>
+    <nav class="foot-links">
+      <a href="#svc">الخدمات</a>
+      <a href="#app">التطبيق</a>
+      <a href="#edge">ميزتنا</a>
+      <a href="#cta">تواصل</a>
+    </nav>
+    <div class="foot-copy">© 2026 جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){
+  document.getElementById('hbg').classList.toggle('open');
+  document.getElementById('mmenu').classList.toggle('open');
+}
+function closeNav(){
+  document.getElementById('hbg').classList.remove('open');
+  document.getElementById('mmenu').classList.remove('open');
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+},{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+// Fallback
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('on')),1500);
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});closeNav();}
+  });
+});
+</script>
+</body>
+</html>
